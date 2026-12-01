@@ -956,8 +956,8 @@ def add_product_review(product_id: int):
 
     return jsonify({"status": "added"}), 201
 
+init_db()
 
 if __name__ == "__main__":
-    init_db()
     debug_mode = os.environ.get("FLASK_DEBUG", "0") == "1"
     app.run(debug=debug_mode, host="0.0.0.0", port=5000)
