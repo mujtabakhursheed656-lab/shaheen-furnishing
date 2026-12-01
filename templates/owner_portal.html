@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Owner Portal — {{ shop.name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 py-10">
+  <div class="bg-espresso-900 card-border rounded-3xl overflow-hidden shadow-2xl">
+    <div class="p-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 bg-espresso-950/60">
+      <div>
+        <h1 class="font-serif font-bold text-2xl text-white">{{ shop.name }} — Owner Portal</h1>
+        <p id="ownerSubtitle" class="text-xs sm:text-sm text-[#c5b8a8] mt-1">
+          {% if current_owner %}
+            Signed in as {{ current_owner.name }} (@{{ current_owner.username }})
+          {% else %}
+            Sign in or create an owner account to manage orders, product rates, images &amp; contact info.
+          {% endif %}
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="{{ url_for('home') }}" class="text-xs font-semibold text-[#c5b8a8] hover:text-white transition">← Back to Store</a>
+        <button id="ownerLogoutBtn" type="button" class="{% if not current_owner %}hidden{% endif %} text-xs font-semibold bg-espresso-800 hover:bg-espresso-700 card-border px-4 py-2 rounded-full text-white">Logout</button>
+      </div>
+    </div>
+
+    <!-- Auth View -->
+    <div id="ownerAuthView" class="{% if current_owner %}hidden{% endif %} p-6 sm:p-10">
+      <div class="max-w-md mx-auto">
+        <div class="flex gap-2 bg-espresso-950 p-1 rounded-full card-border mb-6">
+          <button id="tabLoginBtn" type="button" class="flex-1 py-2 rounded-full text-sm font-semibold bg-crimson-600 text-white transition">Owner Login</button>
+          
+        </div>
+
+        <form id="ownerLoginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1.5">Username</label>
+            <input id="loginUsername" type="text" required placeholder="e.g. suhail" class="w-full bg-espresso-950/70 card-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-crimson-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1.5">Password</label>
+            <input id="loginPassword" type="password" required placeholder="Enter password" class="w-full bg-espresso-950/70 card-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-crimson-500" />
+          </div>
+          <div id="loginError" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-xl p-3"></div>
+          <button type="submit" class="w-full bg-crimson-600 hover:bg-crimson-500 text-white font-semibold text-sm py-3 rounded-full transition">Login to Dashboard</button>
+        </form>
+
+       
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1.5">Owner Full Name</label>
+            <input id="regName" type="text" required placeholder="e.g. Suhail Shaheen" class="w-full bg-espresso-950/70 card-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-crimson-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1.5">Username</label>
+            <input id="regUsername" type="text" required placeholder="Choose a username" class="w-full bg-espresso-950/70 card-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-crimson-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1.5">Password (4+ characters)</label>
+            <input id="regPassword" type="password" required minlength="4" placeholder="Create password" class="w-full bg-espresso-950/70 card-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-crimson-500" />
+          </div>
+          <div id="regError" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-xl p-3"></div>
+          <button type="submit" class="w-full bg-ochre-400 hover:bg-ochre-500 text-espresso-950 font-bold text-sm py-3 rounded-full transition">Create Owner Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="ownerDashView" class="{% if not current_owner %}hidden{% endif %}">
+      <div class="p-3 sm:px-6 border-b border-white/10 bg-espresso-950/60">
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-dash-tab="orders" class="dash-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-crimson-600 text-white shadow transition text-center">Orders &amp; Enquiries</button>
+          <button type="button" data-dash-tab="products" class="dash-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-espresso-800 text-[#c5b8a8] hover:text-white transition text-center">Products &amp; Rates</button>
+          <button type="button" data-dash-tab="settings" class="dash-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-espresso-800 text-[#c5b8a8] hover:text-white transition text-center">Contact &amp; Info</button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Tab 1: Orders & Enquiries -->
+        <div id="dashOrdersTab" class="grid md:grid-cols-2 gap-5">
+          <div class="bg-espresso-950/40 card-border rounded-2xl p-4">
+            <h4 class="font-serif font-bold text-base text-white mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-crimson-500"></span>
+              Customer Orders
+            </h4>
+            <div id="ownerOrdersList" class="space-y-3"></div>
+          </div>
+          <div class="bg-espresso-950/40 card-border rounded-2xl p-4">
+            <h4 class="font-serif font-bold text-base text-white mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-ochre-400"></span>
+              Callback Enquiries
+            </h4>
+            <div id="ownerEnquiriesList" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Products & Rates -->
+        <div id="dashProductsTab" class="hidden space-y-6">
+          <div class="bg-espresso-950/60 card-border rounded-2xl p-5">
+            <h4 class="font-serif font-bold text-base text-white mb-3">Add New Product</h4>
+            <form id="addProductForm" class="grid sm:grid-cols-2 gap-3 text-sm">
+              <input id="newProdCat" list="catSuggestions" type="text" required placeholder="Category (e.g. Carpets, Blankets, Mats) *" class="bg-espresso-900 card-border rounded-xl px-3 py-2 text-white" />
+              <datalist id="catSuggestions">
+                <option value="Carpets">
+                <option value="Pillows">
+                <option value="Curtains">
+                <option value="Bedsheets">
+                <option value="Rugs">
+               </datalist>
+               <input id="newProdName" type="text" required placeholder="Product Name *" class="bg-espresso-900 card-border rounded-xl px-3 py-2 text-white" />
+               </option>
+                <option value="Rugs">Rugs</option>
+          
+              <input id="newProdPrice" type="number" required min="1" placeholder="Rate in Rs *" class="bg-espresso-900 card-border rounded-xl px-3 py-2 text-white" />
+              <input id="newProdBadge" type="text" placeholder="Badge (e.g. New, Bestseller)" class="bg-espresso-900 card-border rounded-xl px-3 py-2 text-white" />
+              <input id="newProdDesc" type="text" placeholder="Short description" class="sm:col-span-2 bg-espresso-900 card-border rounded-xl px-3 py-2 text-white" />
+              <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+                <label class="text-xs text-[#c5b8a8]">Upload Image: <input id="newProdFile" type="file" accept="image/*" class="text-xs ml-1" /></label>
+                <button type="submit" class="ml-auto bg-crimson-600 hover:bg-crimson-500 text-white text-xs font-semibold px-5 py-2 rounded-full">Add Product</button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <h4 class="font-serif font-bold text-lg text-white mb-3">Edit Existing Products</h4>
+            <div id="ownerProductsList" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Contact & Info -->
+        <div id="dashSettingsTab" class="hidden max-w-lg">
+          <h4 class="font-serif font-bold text-lg text-white mb-3">Edit Shop Contact Number &amp; Details</h4>
+          <form id="shopSettingsForm" class="space-y-4 bg-espresso-950/60 card-border rounded-2xl p-5">
+            <div>
+              <label class="block text-xs font-semibold text-white mb-1.5">Contact Phone Number</label>
+              <input id="setPhone" type="text" required value="{{ shop.phone }}" class="w-full bg-espresso-900 card-border rounded-xl px-4 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-white mb-1.5">Shop Hours</label>
+              <input id="setHours" type="text" required value="{{ shop.hours }}" class="w-full bg-espresso-900 card-border rounded-xl px-4 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-white mb-1.5">Shop Address</label>
+              <input id="setAddress" type="text" required value="{{ shop.address }}" class="w-full bg-espresso-900 card-border rounded-xl px-4 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-white mb-1.5">Delivery Banner Text</label>
+              <input id="setDelivery" type="text" required value="{{ shop.delivery }}" class="w-full bg-espresso-900 card-border rounded-xl px-4 py-2.5 text-sm text-white" />
+            </div>
+            <button type="submit" class="bg-crimson-600 hover:bg-crimson-500 text-white font-semibold text-sm px-6 py-2.5 rounded-full transition">Save Contact Details</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+
+{% block title %}{{ shop.name }} — Carpets, Curtains &amp; Home{% endblock %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section id="home" class="max-w-6xl mx-auto px-4 pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-espresso-850 card-border text-[11px] font-semibold tracking-wider uppercase text-[#e6d7c3] mb-5">
+          <span class="text-crimson-500">✦</span>
+          <span>Trusted Local Shop • Fair Prices</span>
+        </div>
+
+        <h1 class="font-serif font-bold text-3xl sm:text-5xl leading-[1.12] text-white mb-4">
+          Make Your Home Feel Warm &amp; Beautiful
+        </h1>
+
+        <p class="text-[#c5b8a8] text-sm sm:text-base leading-relaxed mb-7 max-w-xl">
+          Carpets, Pillows, Curtains, Bedsheets &amp; More — Best Quality, Fair Price. Come and feel the fabric before you choose. We help you match colours to your room.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 mb-7">
+          <a href="#shop" class="inline-flex items-center gap-2 bg-crimson-600 hover:bg-crimson-500 transition text-white font-semibold text-sm px-6 py-3 rounded-full shadow-lg">
+            <span>Shop Now</span>
+            <span>→</span>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 bg-ochre-400 hover:bg-ochre-500 transition text-espresso-950 font-semibold text-sm px-6 py-3 rounded-full shadow-lg">
+            <span>Enquiry</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#d9cfc2]">
+          <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Free delivery in town</span>
+          <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Custom sizes</span>
+          <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Easy exchange</span>
+        </div>
+      </div>
+
+      <!-- Hero Image Card -->
+      <div class="relative rounded-3xl overflow-hidden card-border shadow-2xl">
+        <img
+          src="{{ url_for('static', filename='images/shop-interior.jpg') }}"
+          alt="Shaheen Furnishing store interior with carpets, cushions, and curtains"
+          class="w-full h-72 sm:h-96 object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <span class="absolute top-4 right-4 bg-ochre-400 text-espresso-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
+          New arrivals in store
+        </span>
+        <div class="absolute bottom-5 left-5 right-5 text-white">
+          <div class="font-serif font-bold text-xl mb-1">Visit us today</div>
+          <div data-shop-hours class="text-xs sm:text-sm text-white/90">{{ shop.hours }}</div>
+          <div data-shop-address class="text-xs sm:text-sm text-white/80">{{ shop.address }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browse the Shop & Categories -->
+  <section id="categories" class="border-t border-white/10 bg-espresso-950/40">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div class="text-xs font-bold tracking-[0.18em] uppercase text-ochre-400 mb-2">Browse the shop</div>
+      <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white mb-2">Shop by category</h2>
+      <p class="text-sm sm:text-base text-[#c5b8a8] mb-6 max-w-2xl">
+        Tap a category, search by name, or sort by price. Everything below is available in store.
+      </p>
+
+      <div id="categoryPills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-5"></div>
+
+      <div class="grid sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2 relative">
+          <svg class="w-4 h-4 text-[#9e9182] absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search carpets, pillows, curtains..."
+            class="w-full bg-espresso-900 card-border rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-[#9e9182] focus:outline-none focus:border-crimson-500 transition"
+          />
+        </div>
+        <div>
+          <select
+            id="sortSelect"
+            aria-label="Sort products"
+            class="w-full bg-espresso-900 card-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-crimson-500 transition"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Rating: Highest First</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section id="shop" class="max-w-6xl mx-auto px-4 py-10 sm:py-14">
+    <div class="flex items-baseline justify-between gap-4 mb-6">
+      <h2 class="font-serif font-bold text-2xl sm:text-3xl text-white">Featured Products</h2>
+      <span id="itemsCountLabel" class="text-xs sm:text-sm text-[#c5b8a8]">8 items shown</span>
+    </div>
+
+    <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <div id="emptyState" class="hidden text-center py-14 bg-espresso-850 rounded-3xl card-border">
+      <p class="font-serif text-xl text-white mb-2">No matching items found</p>
+      <p class="text-sm text-[#c5b8a8] mb-5">Try another keyword or switch back to all categories.</p>
+      <button id="resetFiltersBtn" type="button" class="bg-crimson-600 hover:bg-crimson-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">
+        Show All Products
+      </button>
+    </div>
+  </section>
+
+  <!-- Why Shop With Shaheen -->
+  <section id="why-us" class="border-t border-white/10 bg-espresso-950/40">
+    <div class="max-w-6xl mx-auto px-4 py-14">
+      <div class="text-xs font-bold tracking-[0.18em] uppercase text-crimson-500 mb-2">Why shop with Shaheen?</div>
+      <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white mb-8">Made for real homes, at a fair price</h2>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-espresso-900 card-border rounded-3xl p-6">
+          <div class="w-11 h-11 rounded-full bg-crimson-600 flex items-center justify-center text-white mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-white mb-2">Home Delivery</h3>
+          <p class="text-sm text-[#c5b8a8] leading-relaxed">We deliver to your door in town, free. We help carry larger carpets inside.</p>
+        </div>
+
+        <div class="bg-espresso-900 card-border rounded-3xl p-6">
+          <div class="w-11 h-11 rounded-full bg-crimson-600 flex items-center justify-center text-white mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-white mb-2">Custom Size Available</h3>
+          <p class="text-sm text-[#c5b8a8] leading-relaxed">Need a carpet or curtain cut to fit? Tell us your room size and we will arrange it.</p>
+        </div>
+
+        <div class="bg-espresso-900 card-border rounded-3xl p-6">
+          <div class="w-11 h-11 rounded-full bg-crimson-600 flex items-center justify-center text-white mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-white mb-2">Best Price Promise</h3>
+          <p class="text-sm text-[#c5b8a8] leading-relaxed">Honest, fair pricing on every item. Ask us — we will help you compare quality.</p>
+        </div>
+
+        <div class="bg-espresso-900 card-border rounded-3xl p-6">
+          <div class="w-11 h-11 rounded-full bg-crimson-600 flex items-center justify-center text-white mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-white mb-2">Easy Exchange</h3>
+          <p class="text-sm text-[#c5b8a8] leading-relaxed">Changed your mind at home? Bring it back in good condition and we will help you exchange it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit the Shop -->
+  <section id="visit" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="grid lg:grid-cols-2 gap-6 items-stretch">
+      <div class="rounded-3xl overflow-hidden card-border">
+        <img
+          src="{{ url_for('static', filename='images/shop-interior.jpg') }}"
+          alt="Carpets and cushions inside Shaheen Furnishing"
+          class="w-full h-64 sm:h-80 lg:h-full object-cover"
+        />
+      </div>
+
+      <div class="bg-crimson-600 rounded-3xl p-7 sm:p-10 flex flex-col justify-center text-white shadow-xl">
+        <div class="text-xs font-bold tracking-[0.18em] uppercase text-white/80 mb-3">Visit the shop</div>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl leading-tight mb-4">
+          Come, touch the fabric.<br />Find your match.
+        </h2>
+        <p class="text-sm sm:text-base text-white/90 leading-relaxed mb-6 max-w-md">
+          See colours in real light, feel the weave, and take home exactly what your room needs.
+        </p>
+        <a
+          href="https://maps.app.goo.gl/9PpM5oq4ASHNzo276"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 text-sm font-semibold bg-black/20 hover:bg-black/35 transition px-4 py-2.5 rounded-full w-fit"
+        >
+          <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-ochre-400 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span data-shop-address>{{ shop.address }}</span>
+          <span class="text-xs text-ochre-400 ml-1">View Map ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enquiry Form Section -->
+  <section id="contact" class="border-t border-white/10 bg-espresso-950/40">
+    <div class="max-w-3xl mx-auto px-4 py-14">
+      <h2 class="font-serif font-bold text-2xl sm:text-4xl text-white mb-2">Tell us what you need</h2>
+      <p class="text-sm sm:text-base text-[#c5b8a8] mb-6">
+        Fill in this short form and we will call you back. You can also order by phone.
+      </p>
+
+      <div class="bg-espresso-900 card-border rounded-2xl p-5 mb-3 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-semibold text-white mb-1">Call to order</div>
+          <a data-shop-phone-link href="tel:{{ shop.phone | replace(' ', '') }}" class="text-xl font-bold text-crimson-500 hover:text-crimson-400 transition">
+            <span data-shop-phone-text>{{ shop.phone }}</span>
+          </a>
+          <div data-shop-hours class="text-xs text-[#9e9182] mt-1">{{ shop.hours }}</div>
+        </div>
+
+        <a
+          href="https://wa.me/91{{ shop.phone | replace(' ', '') | replace('+', '') }}?text=Hello%20Shaheen%20Furnishing%2C%20I%20would%20like%20to%20enquire%20about%20your%20products."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] transition text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg"
+        >
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.22-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.88 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          <span>Message on WhatsApp</span>
+        </a>
+      </div>
+        <a data-shop-phone-link href="tel:{{ shop.phone | replace(' ', '') }}" class="text-xl font-bold text-crimson-500 hover:text-crimson-400 transition">
+          <span data-shop-phone-text>{{ shop.phone }}</span>
+        </a>
+        <div data-shop-hours class="text-xs text-[#9e9182] mt-1">{{ shop.hours }}</div>
+      </div>
+
+      <p class="text-xs text-[#9e9182] mb-5">Enquiry service is ready.</p>
+
+      <form id="enquiryForm" class="bg-espresso-900 card-border rounded-3xl p-6 sm:p-8 space-y-5">
+        <div>
+          <label for="enqName" class="block text-xs font-semibold text-white mb-2">Name *</label>
+          <input id="enqName" type="text" required placeholder="Your full name" class="w-full bg-espresso-950/60 card-border rounded-xl px-4 py-3 text-sm text-white placeholder-[#85786a] focus:outline-none focus:border-crimson-500 transition" />
+        </div>
+
+        <div>
+          <label for="enqPhone" class="block text-xs font-semibold text-white mb-2">Phone *</label>
+          <input id="enqPhone" type="tel" required placeholder="0300 1234567" class="w-full bg-espresso-950/60 card-border rounded-xl px-4 py-3 text-sm text-white placeholder-[#85786a] focus:outline-none focus:border-crimson-500 transition" />
+        </div>
+
+        <div>
+          <label for="enqNeed" class="block text-xs font-semibold text-white mb-2">What do you need?</label>
+          <select id="enqNeed" class="w-full bg-espresso-950/60 card-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-crimson-500 transition">
+            <option value="Carpet">Carpet</option>
+            <option value="Pillows">Pillows</option>
+            <option value="Curtains">Curtains</option>
+            <option value="Bedsheets">Bedsheets</option>
+            <option value="Rugs">Rugs</option>
+            <option value="Custom Size">Custom Size / Room Matching</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="enqMessage" class="block text-xs font-semibold text-white mb-2">Message</label>
+          <textarea id="enqMessage" rows="4" placeholder="Tell us the size, colour, or room you are furnishing..." class="w-full bg-espresso-950/60 card-border rounded-xl px-4 py-3 text-sm text-white placeholder-[#85786a] focus:outline-none focus:border-crimson-500 transition"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-crimson-600 hover:bg-crimson-500 transition text-white font-semibold text-sm py-3.5 rounded-full shadow-lg">
+          Send Enquiry
+        </button>
+
+        <div id="enquirySuccessBox" class="hidden rounded-2xl bg-emerald-950/60 border border-emerald-500/40 p-4 text-sm text-emerald-200"></div>
+      </form>
+    </div>
+  </section>
+{% endblock %}
